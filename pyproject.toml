@@ -1,0 +1,39 @@
+[project]
+name = "app"
+version = "0.1.0"
+description = "A FastAPI backend that serves data scraped from vlr.gg"
+requires-python = ">=3.12"
+authors = [
+    { name = "Akhil Narang", email = "me@akhilnarang.dev" }
+]
+dependencies = [
+    "fastapi[all]",
+    "httpx",
+    "beautifulsoup4",
+    "uvicorn[standard]",
+    "gunicorn",
+    "python-dateutil",
+    "firebase-admin",
+    "sentry-sdk[arq,fastapi,httpx,starlette]",
+    "lxml",
+    "redis[hiredis]",
+    "arq",
+    "semver",
+    "rich",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit",
+    "pytest",
+    "pytest-asyncio",
+    "ruff>=0.14.8",
+    "ty>=0.0.1a32",
+]
+
+[tool.ruff]
+line-length = 120
+exclude = ["__init__.py"]
+
+[tool.pytest.ini_options]
+pythonpath = "."
